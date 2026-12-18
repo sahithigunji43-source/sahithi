@@ -1,0 +1,36 @@
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
+		Scanner s= new Scanner(System.in);
+		int t=s.nextInt();
+		while (t--> 0){
+		    int n=s.nextInt();
+		    int x =s.nextInt();
+		    int[] a=new int[n];
+		    for(int i=0;i<n;i++){
+		        a[i]=s.nextInt();
+		    }
+		    Deque<Integer> dq =new ArrayDeque<>();
+		    for(int i =0;i<n;i++){
+		        while (!dq.isEmpty() && dq.peekFirst() <= i - x){
+		            dq.pollFirst();
+		        }
+		        while (!dq.isEmpty() && a[dq.peekLast()]<= a[i]){
+		            dq.pollLast();
+		        }
+		         dq.addLast(i);
+		         if(i >= x-1){
+		             System.out.print(a[dq.peekFirst()] + " ");
+		         }
+		        }
+		        System.out.println();
+		    }
+		    s.close();
+		    }
+}
