@@ -1,0 +1,27 @@
+ import java.util.*;
+ 
+ class Solution {
+    public List<List<Integer>> findCombinations(int combinationCount, int targetSum) {
+        // write your code here 
+        List<List<Integer>> ans = new ArrayList<>();
+        solve(1 , combinationCount,targetSum, new ArrayList<>(), ans);
+        return ans;
+    }
+    void solve(int start, int k,int target, List<Integer>temp,List<List<Integer>> ans){
+        if(k == 0 && target == 0){
+            ans.add(new ArrayList<>(temp));
+            return;
+        }
+        if(k == 0 || target <= 0)
+        return;
+        
+        for(int i = start;i <= 9; i++){
+            if (i > target)break;
+            temp.add(i);
+            solve(i + 1,k -1,target - i,temp,ans);
+            temp.remove(temp.size() -1);
+        }
+    }
+        
+    
+}
