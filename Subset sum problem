@@ -1,0 +1,52 @@
+import java.util.*;
+
+class main {
+    static void solve(int idx,int currSum,int[] a,int x, List <Integer>curr,List<List<Integer>>ans){
+        if(idx ==a.length){
+            if(currSum == x){
+                ans.add(new ArrayList<>(curr));
+            }
+            return;
+        }
+            if(currSum + a[idx] <= x){
+                curr.add(a[idx]);
+                solve(idx + 1,currSum + a[idx], a, x, curr,ans);
+                curr.remove(curr.size() -1);
+            
+            }
+            solve(idx + 1,currSum,a,x,curr,ans);
+    }
+    static List<List<Integer>> subsetSum(int[] a, int x) {
+        List<Integer> curr = new ArrayList<>(); // Creating an empty subset
+        List<List<Integer>> ans = new ArrayList<>(); // To store all the subsets
+
+        // Write your solution here
+        
+        solve(0, 0,a,x,curr,ans);
+
+        return ans;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n = scanner.nextInt();
+        int x = scanner.nextInt();
+        int[] a = new int[n];
+        for (int i = 0; i < n; i++) {
+            a[i] = scanner.nextInt();
+        }
+
+        List<List<Integer>> subsets = subsetSum(a, x);
+        for (List<Integer> subset : subsets) {
+            Collections.sort(subset);
+        }
+        subsets.sort(Comparator.comparing(Object::toString));
+
+        for (List<Integer> subset : subsets) {
+            for (int val : subset) {
+                System.out.print(val + " ");
+            }
+            System.out.println();
+        }
+    }
+}
